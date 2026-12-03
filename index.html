@@ -1,86 +1,10 @@
-<!DOCTYPE html>
-<html lang="uz">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Asaka Qurilish Do'koni</title>
+function buy(product) {
 
-<style>
-body{
-    font-family:Arial,sans-serif;
-    background:#f4f4f4;
-    margin:0;
-    padding:20px;
-}
-
-h1{
-    text-align:center;
-    color:#333;
-}
-
-.card{
-    background:#fff;
-    border-radius:10px;
-    padding:15px;
-    margin-bottom:15px;
-    box-shadow:0 0 10px rgba(0,0,0,.1);
-}
-
-button{
-    width:100%;
-    padding:12px;
-    background:#0088cc;
-    color:white;
-    border:none;
-    border-radius:6px;
-    cursor:pointer;
-    font-size:16px;
-}
-</style>
-</head>
-
-<body>
-
-<h1>🏗 Asaka Qurilish Do'koni</h1>
-
-<div class="card">
-    <h3>Sement M400</h3>
-    <p>Narxi: 75 000 so'm</p>
-    <button onclick="buy('Sement M400')">
-        Buyurtma berish
-    </button>
-</div>
-
-<div class="card">
-    <h3>G'isht</h3>
-    <p>Narxi: 2 000 so'm</p>
-    <button onclick="buy('Gisht')">
-        Buyurtma berish
-    </button>
-</div>
-
-<div class="card">
-    <h3>Armatura</h3>
-    <p>Narxi: 95 000 so'm</p>
-    <button onclick="buy('Armatura')">
-        Buyurtma berish
-    </button>
-</div>
-
-<script>
-function buy(product){
-
-    const botUsername = "StroyyMarket_bot";
+    const productName = encodeURIComponent(product);
 
     window.open(
-        "https://t.me/" +
-        botUsername +
-        "?start=" +
-        encodeURIComponent(product),
+        `https://t.me/StroyyMarket_bot?start=${productName}`,
         "_blank"
     );
-}
-</script>
 
-</body>
-</html>
+}
