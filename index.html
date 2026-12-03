@@ -3,14 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Asaka Qurilish Do'koni</title>
-
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 body{
-    font-family: Arial, sans-serif;
+    font-family:Arial,sans-serif;
     background:#f4f4f4;
     margin:0;
     padding:20px;
@@ -26,16 +23,16 @@ h1{
     border-radius:10px;
     padding:15px;
     margin-bottom:15px;
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
+    box-shadow:0 0 10px rgba(0,0,0,.1);
 }
 
 button{
     width:100%;
-    padding:10px;
+    padding:12px;
     background:#0088cc;
     color:white;
     border:none;
-    border-radius:5px;
+    border-radius:6px;
     cursor:pointer;
     font-size:16px;
 }
@@ -71,26 +68,19 @@ button{
 </div>
 
 <script>
-
-const tg = window.Telegram.WebApp;
-
-tg.ready();
-tg.expand();
-
 function buy(product){
 
-    tg.sendData(
-        JSON.stringify({
-            mahsulot: product,
-            vaqt: new Date().toLocaleString()
-        })
+    const botUsername = "StroyyMarket_bot";
+
+    window.open(
+        "https://t.me/" +
+        botUsername +
+        "?start=" +
+        encodeURIComponent(product),
+        "_blank"
     );
-
-    alert("✅ Buyurtma yuborildi");
 }
-
 </script>
-    
 
 </body>
 </html>
